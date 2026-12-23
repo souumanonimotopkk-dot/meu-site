@@ -1,0 +1,31 @@
+<style>
+  h1 { color: red; font-size: 60px; }
+  button {
+    font-size: 24px;
+    padding: 12px 24px;
+    background: orange;
+    border: none;
+    border-radius: 8px;
+    transition: 0.3s;
+  }
+  button:hover {
+    background: green;
+    transform: scale(1.2);
+  }
+</style>
+
+<h1>Meu primeiro site</h1>
+<p id="saudacao"></p>
+<button onclick="falar()">Fale comigo</button>
+
+<script>
+  const nome = prompt("Qual é o seu nome?");
+  document.getElementById("saudacao").textContent = "Olá, " + nome + "!";
+
+  function falar() {
+    const voz = new SpeechSynthesisUtterance("Olá " + nome + ", eu sou o seu site falando!");
+    voz.lang = "pt-BR";
+    speechSynthesis.speak(voz);
+  }
+</script>
+<img src="images.jpg" alt="Minha foto" width="300">
